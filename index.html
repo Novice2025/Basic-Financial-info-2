@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Finance English Learning for Brazilian Professionals</title>
+    <style>
+        /* General body styling */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 20px auto 50px auto;
+            background-color: #121212;
+            color: #e0e0e0;
+            padding-top: 150px;
+        }
+
+        /* Header styling */
+        header {
+            font-size: 1.7em;
+            font-weight: bold;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: #121212;
+            padding: 10px;
+            color: #bb86fc;
+            text-align: center;
+            z-index: 1002;
+            border-bottom: 1px solid #333;
+        }
+
+        /* Dashboard styling */
+        #dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            position: fixed;
+            top: 50px;
+            left: 0;
+            right: 0;
+            background-color: #121212;
+            padding: 10px;
+            z-index: 1001;
+            border-bottom: 1px solid #333;
+        }
+
+        /* Dashboard button styling */
+        .dash-button {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: linear-gradient(270deg, #a1c4fd, #c2e9fb, #a1c4fd);
+            background-size: 600% 600%;
+            color: #121212;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: box-shadow 0.4s ease;
+            animation: gradientBG 4s ease infinite;
+            user-select: none;
+        }
+
+        .dash-button.active {
+            box-shadow: 0 0 12px #bb86fc;
+            color: #fff;
+            font-weight: bolder;
+        }
+
+        /* Gradient background animation */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Search input styling */
+        #searchInput {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 25px 0;
+            font-size: 1em;
+            background-color: #333;
+            border: none;
+            border-radius: 5px;
+            color: #e0e0e0;
+        }
+
+        #searchInput::placeholder {
+            color: #999;
+        }
+
+        /* Flashcard styling */
+        .flashcard {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #444;
+            box-shadow: 0 4px 8px #000;
+            color: #e0e0e0;
+        }
+
+        /* Section title styling */
+        .section-title {
+            color: #03dac6;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #03dac6;
+            padding-bottom: 3px;
+            font-size: 1.2em;
+        }
+
+        /* List styling */
+        ul, ol {
+            margin-left: 20px;
+            color: #ccc;
+            font-size: 1em;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+        }
+
+        /* Translation styling */
+        .translation {
+            background-color: #1a374d;
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: #90e0ef;
+            margin: 4px 0 14px 0;
+            font-style: italic;
+        }
+
+        /* Reminder styling */
+        .reminder {
+            color: #f94144;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* Quiz section styling */
+        .quiz-section {
+            margin-top: 40px;
+            color: #bb86fc;
+            text-align: center;
+        }
+
+        .quiz-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .quiz-options button {
+            margin: 5px;
+            padding: 10px 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            background: #a1c4fd;
+            color: #121212;
+            transition: background 0.3s;
+        }
+
+        .quiz-options button:hover {
+            background: #c2e9fb;
+        }
+
+        .score {
+            font-size: 1.2em;
+            color: #03dac6;
+        }
+
+        /* Exercise section styling */
+        .exercise-section {
+            margin-top: 30px;
+            color: #bb86fc;
+            font-weight: bold;
+        }
+
+        /* Exercise input styling */
+        .exercise-input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 1em;
+            background-color: #333;
+            border: 2px solid #444;
+            border-radius: 5px;
+            color: #e0e0e0;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .exercise-input:focus {
+            border-color: #bb86fc;
+            box-shadow: 0 0 8px #bb86fc;
+            outline: none;
+        }
+
+        .exercise-button {
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            background: linear-gradient(270deg, #a1c4fd, #c2e9fb);
+            color: #121212;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .exercise-button:hover {
+            background: #c2e9fb;
+            transform: scale(1.05);
+        }
+
+        .hint-button {
+            background: #03dac6;
+            color: #121212;
+        }
+
+        .feedback-message {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        .feedback-message.correct {
+            background-color: #03dac6;
+            color: #121212;
+        }
+
+        .feedback-message.incorrect {
+            background-color: #f94144;
+            color: #fff;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .expressions-list {
+            margin-top: 10px;
+            color: #bb86fc;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>Interactive Finance English Learning for Brazilian Professionals</header>
+
+    <!-- Dashboard for term selection -->
+    <div id="dashboard" aria-label="Term selection dashboard"></div>
+
+    <!-- Search input -->
+    <input id="searchInput" type="text" placeholder="Search terms..." onkeyup="filterDashboard()" aria-label="Search terms" />
+
+    <!-- Flashcard container -->
+    <section id="flashcardContainer" aria-live="polite"></section>
+
+    <!-- Quiz section -->
+    <section class="quiz-section" aria-label="Quiz Section">
+        <h2>Quiz Yourself</h2>
+        <div id="quizContainer"></div>
+    </section>
+
+    <!-- Exercise section -->
+    <section class="exercise-section" aria-label="Exercise Section">
+        <h2>Exercise</h2>
+        <div id="exerciseContainer"></div>
+    </section>
+
+    <script>
+        // Terms data
+        const terms = [
+            {
+                term: "RG",
+                definition: "RG refers to the general Brazilian identity card issued by the state.",
+                purpose: "Identify individuals officially in Brazil.",
+                portugueseEquivalents: ["Registro Geral", "Carteira de Identidade"],
+                context: ["RG is often required for formal transactions, voting, and legal identification."],
+                examples: [{ original: "She showed her RG at the bank to open an account.", translation: "Ela mostrou seu RG no banco para abrir uma conta." }],
+                culturalNote: ["RG is crucial in Brazil as opposed to passports for domestic ID."],
+                expressions: ["ID", "Identification card"],
+                exercises: ["Fill in the blank: To open a bank account, Maria had to show her ________."]
+            },
+            {
+                term: "Withhold Tax",
+                definition: "Withhold tax is the tax deducted at source from payments such as salaries or service invoices.",
+                purpose: "Ensure tax collection at payment time.",
+                portugueseEquivalents: ["Imposto Retido na Fonte", "Retenção de Imposto"],
+                context: ["Common in salaries, dividends, and contractor payments."],
+                examples: [{ original: "The company deducts withhold tax before paying the contractor.", translation: "A empresa deduz o imposto retido antes de pagar o contratante." }],
+                culturalNote: ["Withhold tax helps governments secure taxes upfront."],
+                exercises: ["True or False: Withhold tax is paid after receiving full payment."]
+            },
+            {
+                term: "Saving - Current - Checking Account",
+                definition: "Types of bank accounts: Saving accounts accumulate interest; Current accounts are for everyday transactions; Checking accounts mainly used in the USA for payment purposes.",
+                purpose: "Understand banking account types.",
+                portugueseEquivalents: ["Conta Poupança (Saving Account)", "Conta Corrente (Current Account)", "Conta de Cheques (Checking Account - USA)"],
+                context: ["Checking account is a common US term."],
+                examples: [
+                    { original: "He deposited money in his saving account.", translation: "Ele depositou dinheiro em sua conta poupança." },
+                    { original: "She pays bills via her current account.", translation: "Ela paga contas através da sua conta corrente." }
+                ],
+                culturalNote: ["In Brazil, saving and current accounts differ mainly by interest and transaction limits."],
+                exercises: ["What type of account would you use daily for payments? ________."]
+            },
+            {
+                term: "Receita Federal",
+                definition: "Receita Federal is Brazil's federal revenue agency responsible for tax collection and enforcement.",
+                purpose: "Understand the Brazilian federal tax authority.",
+                portugueseEquivalents: ["Receita Federal do Brasil"],
+                context: ["Receita Federal manages income tax, customs, and other federal taxes."],
+                examples: [{ original: "She declared taxes through Receita Federal.", translation: "Ela declarou o imposto através da Receita Federal." }],
+                culturalNote: ["Receita Federal plays a key role in tax compliance in Brazil."],
+                expressions: ["Income Office", "Tax Office", "Revenue Office", "Internal Revenue Office (IRS)"],
+                exercises: ["Complete: The tax agency responsible for Brazilian federal taxes is called ________."]
+            },
+            {
+                term: "Fill in your refund",
+                definition: "Instructions or procedures to complete your tax refund application to recover overpaid taxes.",
+                purpose: "Help users claim their rightful tax refunds.",
+                portugueseEquivalents: ["Preencher sua restituição", "Pedir restituição de imposto"],
+                context: ["Usually requires completing specific forms and submitting documentation."],
+                examples: [{ original: "He filled in his refund online on the Receita Federal website.", translation: "Ele preencheu a restituição online no site oficial da Receita Federal." }],
+                culturalNote: ["Claiming refunds timely is essential to receive eligible tax overpayments."],
+                exercises: ["True or False: You must complete paperwork to claim your tax refund."]
+            },
+            {
+                term: "English Other Equivalent Terms",
+                definition: "Other equivalent English financial or business terms related to the topic.",
+                purpose: "Expand vocabulary with additional common finance terms.",
+                portugueseEquivalents: ["Conta", "Tax = Imposto", "Refund = Restituição", "Income = Rendimento", "Savings = Poupança"],
+                context: ["These equivalents cover broad financial concepts useful for professional communication."],
+                examples: [
+                    { original: "Your account balance is updated daily.", translation: "Seu saldo da conta é atualizado diariamente." },
+                    { original: "Taxes must be paid annually.", translation: "Os impostos devem ser pagos anualmente." }
+                ],
+                culturalNote: ["Learning multiple equivalents helps with understanding diverse documents and communications."],
+                exercises: ["Match the English word 'Refund' with its Portuguese equivalent: ________."]
+            }
+        ];
+
+        // Global variables
+        let currentActiveButton = null;
+        let currentExpandedCard = null;
+        const dashboard = document.getElementById("dashboard");
+        const flashcardContainer = document.getElementById("flashcardContainer");
+        const exerciseContainer = document.getElementById("exerciseContainer");
+        const quizContainer = document.getElementById("quizContainer");
+
+        // Create dashboard buttons
+        function createDashboard() {
+            dashboard.innerHTML = "";
+            terms.forEach((term, index) => {
+                const btn = document.createElement("button");
+                btn.className = "dash-button";
+                btn.textContent = term.term;
+                dashboard.appendChild(btn);
+            });
+
+            dashboard.addEventListener('click', e => {
+                const clicked = e.target;
+                if (clicked.classList.contains('dash-button')) {
+                    if (currentActiveButton) currentActiveButton.classList.remove('active');
+                    clicked.classList.add('active');
+                    currentActiveButton = clicked;
+                    const btnIndex = Array.from(dashboard.children).indexOf(clicked);
+                    if (btnIndex !== -1) {
+                        showCard(btnIndex);
+                        showExercise(btnIndex);
+                        showQuizQuestion(btnIndex);
+                    }
+                }
+            });
+
+            if (dashboard.children.length > 0) {
+                dashboard.children[0].classList.add('active');
+                showCard(0);
+                showExercise(0);
+                showQuizQuestion(0);
+            }
+        }
+
+        // Show flashcard for selected term
+        function showCard(index) {
+            const term = terms[index];
+            renderFlashcard(term);
+        }
+
+        // Render flashcard content
+        function renderFlashcard(term) {
+            if (currentExpandedCard) {
+                flashcardContainer.innerHTML = "";
+                currentExpandedCard = null;
+            }
+            const card = document.createElement("div");
+            card.className = "flashcard";
+            if (term.definition) createSection(card, "Definition", term.definition);
+            if (term.portugueseEquivalents) createSection(card, "Portuguese Equivalents", createNumberedList(term.portugueseEquivalents));
+            if (term.purpose) createSection(card, "Purpose", term.purpose);
+            if (term.context) createSection(card, "Context", createNumberedList(term.context));
+            if (term.examples) createSection(card, "Examples", createExamplesList(term.examples));
+            if (term.culturalNote) createSection(card, "Cultural Note", createNumberedList(term.culturalNote));
+            if (term.expressions) createSection(card, "Expressions", createNumberedList(term.expressions));
+            flashcardContainer.appendChild(card);
+            currentExpandedCard = card;
+        }
+
+        // Show exercises for selected term
+        function showExercise(index) {
+            exerciseContainer.innerHTML = "";
+            const term = terms[index];
+            
+            if (term.exercises && term.exercises.length > 0) {
+                const ul = document.createElement("ul");
+                term.exercises.forEach((exercise, exIndex) => {
+                    const li = document.createElement("li");
+                    li.textContent = exercise;
+                    ul.appendChild(li);
+
+                    // Create input field
+                    const input = document.createElement("input");
+                    input.type = "text";
+                    input.className = "exercise-input";
+                    input.placeholder = "Type your answer here...";
+                    input.setAttribute("aria-label", "Exercise answer input");
+                    ul.appendChild(input);
+
+                    // Create button container
+                    const buttonContainer = document.createElement("div");
+                    buttonContainer.style.display = "flex";
+                    buttonContainer.style.gap = "10px";
+
+                    // Create check answer button
+                    const checkButton = document.createElement("button");
+                    checkButton.className = "exercise-button";
+                    checkButton.textContent = "Check Answer";
+                    checkButton.onclick = () => checkAnswer(input, exIndex, index);
+                    buttonContainer.appendChild(checkButton);
+
+                    // Create hint button
+                    const hintButton = document.createElement("button");
+                    hintButton.className = "exercise-button hint-button";
+                    hintButton.textContent = "Show Hint";
+                    hintButton.onclick = () => showHint(exIndex, index);
+                    buttonContainer.appendChild(hintButton);
+
+                    ul.appendChild(buttonContainer);
+
+                    // Create feedback container
+                    const feedback = document.createElement("div");
+                    feedback.id = `feedback-${exIndex}`;
+                    feedback.className = "feedback-message";
+                    ul.appendChild(feedback);
+
+                    // Display expressions if available
+                    if (term.expressions && term.expressions.length > 0) {
+                        const expressions = document.createElement("div");
+                        expressions.className = "expressions-list";
+                        expressions.innerHTML = `<strong>Expressions to use:</strong> ${term.expressions.join(", ")}`;
+                        ul.appendChild(expressions);
+                    }
+                });
+                exerciseContainer.appendChild(ul);
+            } else {
+                exerciseContainer.textContent = "No exercises available for this term.";
+            }
+        }
+
+        // Check exercise answer
+        function checkAnswer(input, exIndex, termIndex) {
+            const feedback = document.getElementById(`feedback-${exIndex}`);
+            const userAnswer = input.value.trim().toLowerCase();
+            const term = terms[termIndex];
+            let correctAnswers = [];
+
+            if (term.term === "RG") {
+                correctAnswers = ["rg", "id", "identification card"].map(ans => ans.toLowerCase());
+            } else if (term.term === "Receita Federal") {
+                correctAnswers = ["receita federal", "receita federal do brasil", "income office", "tax office", "revenue office", "internal revenue office", "irs"].map(ans => ans.toLowerCase());
+            } else if (term.exercises[exIndex].includes("True or False")) {
+                correctAnswers = ["false", "true"];
+            } else {
+                correctAnswers = [term.term.toLowerCase()];
+                if (term.portugueseEquivalents) {
+                    correctAnswers.push(...term.portugueseEquivalents.map(pe => pe.toLowerCase().replace(/\(.*?\)/g, '').trim()));
+                }
+            }
+
+            if (correctAnswers.includes(userAnswer)) {
+                feedback.className = "feedback-message correct";
+                feedback.textContent = "Correct! Well done!";
+                input.style.borderColor = "#03dac6";
+            } else {
+                feedback.className = "feedback-message incorrect";
+                feedback.textContent = "Incorrect. Try again or use the hint!";
+                input.style.borderColor = "#f94144";
+            }
+        }
+
+        // Show hint for exercise
+        function showHint(exIndex, termIndex) {
+            const feedback = document.getElementById(`feedback-${exIndex}`);
+            const term = terms[termIndex];
+            let hintText = "Hint: Think about the term or its equivalents.";
+
+            if (term.term === "RG") {
+                hintText = "Hint: The answer is a Brazilian identity document or its English equivalents, like 'ID' or 'Identification card'.";
+            } else if (term.term === "Withhold Tax") {
+                hintText = "Hint: The answer relates to whether tax is deducted before or after payment.";
+            } else if (term.term === "Saving - Current - Checking Account") {
+                hintText = "Hint: Consider the type of account used for daily transactions.";
+            } else if (term.term === "Receita Federal") {
+                hintText = "Hint: The answer is Brazil's federal tax agency or its English equivalents, like 'Tax Office' or 'IRS'.";
+            } else if (term.term === "Fill in your refund") {
+                hintText = "Hint: The answer involves whether paperwork is needed for a tax refund.";
+            } else if (term.term === "English Other Equivalent Terms") {
+                hintText = "Hint: The Portuguese equivalent for 'Refund' is a term like 'Restituição'.";
+            }
+
+            feedback.className = "feedback-message";
+            feedback.textContent = hintText;
+        }
+
+        // Create section for flashcard
+        function createSection(container, title, content) {
+            const titleEl = document.createElement("div");
+            titleEl.className = "section-title";
+            titleEl.textContent = title;
+            container.appendChild(titleEl);
+            if (typeof content === "string") {
+                const contentEl = document.createElement("div");
+                contentEl.innerHTML = content;
+                container.appendChild(contentEl);
+            } else {
+                container.appendChild(content);
+            }
+        }
+
+        // Create numbered list for flashcard sections
+        function createNumberedList(items) {
+            const ol = document.createElement("ol");
+            ol.className = "cultural-note-list";
+            items.forEach(item => {
+                const li = document.createElement("li");
+                li.innerHTML = item;
+                ol.appendChild(li);
+            });
+            return ol;
+        }
+
+        // Create examples list for flashcard
+        function createExamplesList(items) {
+            const container = document.createElement("div");
+            items.forEach(({ original, translation }, i) => {
+                const origP = document.createElement("p");
+                origP.textContent = `${i + 1}. ${original}`;
+                origP.style.marginBottom = "2px";
+                container.appendChild(origP);
+                const transP = document.createElement("p");
+                transP.className = "translation";
+                transP.textContent = translation;
+                container.appendChild(transP);
+            });
+            return container;
+        }
+
+        // Filter dashboard based on search input
+        function filterDashboard() {
+            const filter = document.getElementById("searchInput").value.toLowerCase();
+            dashboard.innerHTML = "";
+            terms.forEach((term, index) => {
+                if (
+                    term.term.toLowerCase().includes(filter) ||
+                    (term.definition && term.definition.toLowerCase().includes(filter)) ||
+                    (term.purpose && term.purpose.toLowerCase().includes(filter)) ||
+                    (term.context && term.context.some(c => c.toLowerCase().includes(filter))) ||
+                    (term.examples && term.examples.some(e => e.original.toLowerCase().includes(filter) || e.translation.toLowerCase().includes(filter))) ||
+                    (term.culturalNote && term.culturalNote.some(note => note.toLowerCase().includes(filter))) ||
+                    (term.portugueseEquivalents && term.portugueseEquivalents.some(pe => pe.toLowerCase().includes(filter))) ||
+                    (term.expressions && term.expressions.some(exp => exp.toLowerCase().includes(filter)))
+                ) {
+                    const btn = document.createElement("button");
+                    btn.className = "dash-button";
+                    btn.textContent = term.term;
+                    btn.onclick = () => {
+                        if (currentActiveButton) currentActiveButton.classList.remove("active");
+                        btn.classList.add("active");
+                        currentActiveButton = btn;
+                        showCard(index);
+                        showExercise(index);
+                        showQuizQuestion(index);
+                    };
+                    dashboard.appendChild(btn);
+                }
+            });
+        }
+
+        // Quiz questions data
+        const quizQuestions = [
+            {
+                question: "What is the English equivalent term for RG?",
+                answer: "ID",
+                relatedTermIndex: 0
+            },
+            {
+                question: "When is withhold tax typically deducted?",
+                options: ["After payment", "At source", "Annually"],
+                answer: 1,
+                relatedTermIndex: 1
+            },
+            {
+                question: "Which account type is used for daily transactions in Brazil?",
+                options: ["Saving Account", "Current Account", "Checking Account"],
+                answer: 1,
+                relatedTermIndex: 2
+            },
+            {
+                question: "What is the name of Brazil's federal tax agency?",
+                answer: "Receita Federal",
+                relatedTermIndex: 3
+            },
+            {
+                question: "Is paperwork required to claim a tax refund?",
+                options: ["True", "False"],
+                answer: 0,
+                relatedTermIndex: 4
+            },
+            {
+                question: "What is the Portuguese equivalent for 'Refund'?",
+                answer: "Restituição",
+                relatedTermIndex: 5
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        // Show quiz question
+        function showQuizQuestion() {
+            const container = document.getElementById("quizContainer");
+            if (currentQuestionIndex >= quizQuestions.length) {
+                container.innerHTML = `<h3>Quiz finished! Your score: <span class="score">${score} / ${quizQuestions.length}</span></h3>`;
+                return;
+            }
+            const relatedTermIndex = quizQuestions[currentQuestionIndex].relatedTermIndex;
+            if (currentActiveButton && Array.from(dashboard.children).indexOf(currentActiveButton) !== relatedTermIndex) {
+                container.innerHTML = "";
+                return;
+            }
+            const q = quizQuestions[currentQuestionIndex];
+            if (q.options) {
+                container.innerHTML = `<div class="quiz-question">${q.question}</div><div class="quiz-options">${q.options.map((opt, idx) => `<button onclick="answerQuiz(${idx})">${opt}</button>`).join("")}</div>`;
+            } else {
+                container.innerHTML = `<div class="quiz-question">${q.question}</div> <input type="text" id="quizTextInput" placeholder="Type your answer here" /> <button onclick="answerQuizText()">Submit</button>`;
+            }
+        }
+
+        // Handle quiz answer for multiple-choice questions
+        function answerQuiz(selected) {
+            const q = quizQuestions[currentQuestionIndex];
+            if (selected === q.answer) score++;
+            currentQuestionIndex++;
+            showQuizQuestion();
+        }
+
+        // Handle quiz answer for text input questions
+        function answerQuizText() {
+            const input = document.getElementById("quizTextInput");
+            const q = quizQuestions[currentQuestionIndex];
+            if (input.value.trim().toLowerCase() === q.answer.toLowerCase()) score++;
+            currentQuestionIndex++;
+            showQuizQuestion();
+        }
+
+        // Initialize dashboard
+        createDashboard();
+    </script>
+</body>
+</html>
